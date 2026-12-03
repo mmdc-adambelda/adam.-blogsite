@@ -13,6 +13,8 @@ interface Props {
   priority?: boolean;
   className?: string;
   sizes?: string;
+  /** CSS object-position for the cropped photo, e.g. "50% 30%". Defaults to centered. */
+  objectPosition?: string;
 }
 
 /**
@@ -31,6 +33,7 @@ export default function ImagePlaceholder({
   priority = false,
   className = "",
   sizes = "(max-width: 768px) 100vw, 1200px",
+  objectPosition,
 }: Props) {
   const [failed, setFailed] = useState(false);
   const [w, h] = dimensions.split("x").map((n) => parseInt(n, 10));
@@ -50,6 +53,7 @@ export default function ImagePlaceholder({
           sizes={sizes}
           priority={priority}
           className="object-cover"
+          style={objectPosition ? { objectPosition } : undefined}
           onError={() => setFailed(true)}
         />
       ) : (

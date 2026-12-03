@@ -43,7 +43,10 @@ export default function ArticleCard({ article, list = false }: { article: Articl
           <ImagePlaceholder
             src={article.featuredImage.src}
             filename={article.featuredImage.src}
-            dimensions={article.featuredImage.dimensions}
+            /* Fixed 16:10 frame so every card lines up, whatever the photo orientation;
+               crop leans upward so faces in portrait shots stay in view. */
+            dimensions="1600x1000"
+            objectPosition="50% 30%"
             alt={article.featuredImage.alt}
             subject={article.destination}
             className="!rounded-none border-0"
