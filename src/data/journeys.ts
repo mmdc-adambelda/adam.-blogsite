@@ -109,6 +109,21 @@ export const destinations: Destination[] = [
     x: 23.54,
     y: 56.22,
   },
+  {
+    id: "taipei",
+    name: "Taipei",
+    country: "Taiwan",
+    year: "November 2026",
+    preview: "Our first 15°C winter, lost in MRT exits, the Maokong Gondola, and night market feasts.",
+    articleSlug: "taipei-diy-trip-3-day-itinerary",
+    articleBase: "travel-stories",
+    thumbnail: {
+      src: "/images/blog/taiwan-2026/taipei-diy-trip-featured.webp",
+      alt: "Chiang Kai-shek Memorial Hall grounds, Taipei",
+    },
+    x: 73.42,
+    y: 6.46,
+  },
 ];
 
 export interface TimelineStop {
@@ -149,6 +164,12 @@ export const timeline: TimelineStop[] = [
     description: "An affordable adventure with my little brother.",
     href: "/travel-stories/ho-chi-minh-city-vietnam-10-day-trip",
   },
+  {
+    year: "Nov 2026",
+    title: "Taipei DIY trip with family",
+    description: "Three sightseeing days, night markets, and our first taste of winter.",
+    href: "/travel-stories/taipei-diy-trip-3-day-itinerary",
+  },
 ];
 
 export interface FoodItem {
@@ -166,6 +187,8 @@ export const foods: FoodItem[] = [
   { name: "Authentic Hotpot", origin: "Hong Kong", note: "A slow, communal meal that filled our family's table when we needed it most.", href: "/travel-stories/macau-hong-kong-journey-for-dad" },
   { name: "Chinese Lotus Tea", origin: "Hong Kong", note: "Delicate and calming — my quiet ritual of the trip.", href: "/travel-stories/macau-hong-kong-journey-for-dad" },
   { name: "Vietnamese Coffee", origin: "Ho Chi Minh City", note: "Structurally strong coffee that ruined ordinary coffee for me.", href: "/travel-stories/ho-chi-minh-city-vietnam-10-day-trip" },
+  { name: "Stinky Tofu", origin: "Taipei, Taiwan", note: "Intimidating smell, perfect 5/5 score. The surprise of the trip.", href: "/travel-stories/taipei-diy-trip-3-day-itinerary" },
+  { name: "Oolong Tea Ice Cream", origin: "Maokong, Taiwan", note: "A tea-flavored reward after conquering the gondola ride.", href: "/travel-stories/taipei-diy-trip-3-day-itinerary" },
   { name: "Vietnamese Street Food", origin: "Ho Chi Minh City", note: "Eating brilliantly for almost nothing, meal after meal.", href: "/travel-stories/ho-chi-minh-city-vietnam-10-day-trip" },
 ];
 
@@ -194,5 +217,7 @@ export const journalPhotos: JournalPhoto[] = [
   { src: "/images/blog/macau-hongkong-2025/hongkong-city-placeholder.webp", alt: "Hong Kong streets", caption: "Two cities, one bus ride apart.", location: "Hong Kong", date: "September 2025", destination: "Macau & Hong Kong", width: 1200, height: 1500 },
   { src: "/images/blog/ho-chi-minh-2026/vietnamese-coffee-placeholder.webp", alt: "Vietnamese coffee", caption: "Structurally strong.", location: "Ho Chi Minh City", date: "January 2026", destination: "Ho Chi Minh City", width: 1200, height: 1500 },
   { src: "/images/blog/ho-chi-minh-2026/cat-cafe-district-1-placeholder.webp", alt: "District 1 cat café", caption: "Feline diplomacy in District 1.", location: "Ho Chi Minh City", date: "January 2026", destination: "Ho Chi Minh City", width: 1600, height: 1200 },
+  { src: "/images/blog/taiwan-2026/maokong-with-our-family-picture.webp", alt: "Our family on a viewing deck in Maokong, Taipei", caption: "Fear of heights, conquered.", location: "Maokong, Taipei", date: "November 2026", destination: "Taipei", width: 1200, height: 1600 },
+  { src: "/images/blog/taiwan-2026/raohe-night-market-front-side-entrance-with-mom.webp", alt: "Raohe Night Market entrance at night", caption: "Night market nights.", location: "Raohe Night Market, Taipei", date: "November 2026", destination: "Taipei", width: 1200, height: 1600 },
   { src: "/images/blog/ho-chi-minh-2026/ho-chi-minh-night-placeholder.webp", alt: "Ho Chi Minh City at night", caption: "The energy never really stops.", location: "Ho Chi Minh City", date: "January 2026", destination: "Ho Chi Minh City", width: 1600, height: 1000 },
 ];

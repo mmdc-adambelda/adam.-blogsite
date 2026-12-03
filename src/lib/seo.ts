@@ -3,6 +3,7 @@ import { site, absoluteUrl } from "@/data/site";
 import type { Article, Faq } from "@/data/articles/types";
 import { articleUrl } from "@/data/articles/types";
 import { publications } from "@/data/publications";
+import { blocksToText } from "@/lib/contentText";
 
 /** Stable identifier for the Adam Belda Person entity, reused across schema blocks. */
 export const personId = `${site.domain}/#person`;
@@ -98,12 +99,36 @@ export const websiteSchema = () => ({
   },
 });
 
+/** Every photo in an article (featured first, de-duplicated) as absolute URLs. */
+const articleImages = (a: Article) => {
+  const srcs = [
+    a.featuredImage.src,
+    ...a.sections.flatMap((s) => [
+      ...(s.image ? [s.image.src] : []),
+      ...(s.blocks ?? []).flatMap((b) => (b.type === "image" ? [b.image.src] : [])),
+    ]),
+  ];
+  return Array.from(new Set(srcs)).map(absoluteUrl);
+};
+
+const articleWordCount = (a: Article) =>
+  [
+    ...a.intro,
+    ...a.sections.flatMap((s) => [s.heading, ...s.paragraphs, blocksToText(s.blocks)]),
+    ...a.reflection,
+    ...a.faqs.flatMap((f) => [f.question, f.answer]),
+  ]
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+
 export const articleSchema = (a: Article) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  headline: a.title,
+  headline: a.seoTitle,
+  alternativeHeadline: a.title,
   description: a.metaDescription,
-  image: absoluteUrl(a.featuredImage.src),
+  image: articleImages(a),
   url: absoluteUrl(articleUrl(a)),
   datePublished: a.publishedDate,
   dateModified: a.updatedDate,
@@ -111,6 +136,13 @@ export const articleSchema = (a: Article) => ({
   publisher: personSchema(),
   keywords: a.tags.join(", "),
   articleSection: a.category,
+  inLanguage: "en",
+  wordCount: articleWordCount(a),
+  contentLocation: {
+    "@type": "Place",
+    name: `${a.destination}, ${a.country}`,
+    address: { "@type": "PostalAddress", addressLocality: a.destination, addressCountry: a.country },
+  },
   mainEntityOfPage: absoluteUrl(articleUrl(a)),
 });
 

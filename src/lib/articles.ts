@@ -4,12 +4,15 @@ import { macauHongKong2025 } from "@/data/articles/macau-hongkong-2025";
 import { hoChiMinh2026 } from "@/data/articles/ho-chi-minh-2026";
 import { boracay2024 } from "@/data/articles/boracay-2024";
 import { littleAsiaCavite2026 } from "@/data/articles/little-asia-cavite-2026";
+import { taipeiTaiwan2026 } from "@/data/articles/taipei-taiwan-2026";
+import { blocksToText } from "@/lib/contentText";
 import type { Article } from "@/data/articles/types";
 export { articleUrl } from "@/data/articles/types";
 export type { Article, Category } from "@/data/articles/types";
 
 /** All articles, newest travel first. Add new articles to this list. */
 export const articles: Article[] = [
+  taipeiTaiwan2026,
   littleAsiaCavite2026,
   hoChiMinh2026,
   macauHongKong2025,
@@ -53,7 +56,10 @@ export function searchArticles(query: string): Article[] {
       a.tags.join(" "),
       a.categories.join(" "),
       a.intro.join(" "),
-      a.sections.map((s) => `${s.heading} ${s.paragraphs.join(" ")}`).join(" "),
+      a.sections
+        .map((s) => `${s.heading} ${s.paragraphs.join(" ")} ${blocksToText(s.blocks)}`)
+        .join(" "),
+      a.faqs.map((f) => `${f.question} ${f.answer}`).join(" "),
     ]
       .join(" ")
       .toLowerCase()

@@ -13,6 +13,8 @@ import ReadingProgress from "./ReadingProgress";
 import Breadcrumbs from "./Breadcrumbs";
 import ShareButtons from "./ShareButtons";
 import FaqAccordion from "./FaqAccordion";
+import ContentBlocks, { ArticleFigure, InlineText } from "./ContentBlocks";
+import { slugify } from "@/lib/slug";
 
 const sectionLabel: Record<Article["basePath"], string> = {
   "travel-stories": "Travel Stories",
@@ -69,35 +71,48 @@ export default function ArticleLayout({ article }: { article: Article }) {
         <div className="max-w-3xl">
           {article.intro.map((p) => (
             <p key={p.slice(0, 40)} className="mb-5 text-lg leading-relaxed text-cream/80">
-              {p}
+              <InlineText text={p} />
             </p>
           ))}
 
+          {article.showToc && (
+            <nav
+              aria-labelledby="toc-heading"
+              className="mt-8 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-6"
+            >
+              <h2 id="toc-heading" className="font-display text-sm uppercase tracking-[0.18em] text-sand">
+                In this guide
+              </h2>
+              <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-cream/70 marker:text-ember">
+                {article.sections.map((s) => (
+                  <li key={s.heading}>
+                    <a href={`#${slugify(s.heading)}`} className="hover:text-ember">
+                      {s.heading}
+                    </a>
+                  </li>
+                ))}
+                {article.faqs.length > 0 && (
+                  <li>
+                    <a href="#faq" className="hover:text-ember">
+                      Frequently Asked Questions
+                    </a>
+                  </li>
+                )}
+              </ol>
+            </nav>
+          )}
+
           {article.sections.map((s) => (
             <Reveal key={s.heading}>
-              <section className="mt-12">
+              <section id={slugify(s.heading)} className="mt-12 scroll-mt-24">
                 <h2 className="h-display text-2xl font-semibold sm:text-3xl">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
                   <p key={p.slice(0, 40)} className="mt-4 leading-relaxed text-cream/70">
-                    {p}
+                    <InlineText text={p} />
                   </p>
                 ))}
-                {s.image && (
-                  <figure className="mt-6">
-                    <ImagePlaceholder
-                      src={s.image.src}
-                      filename={s.image.src}
-                      dimensions={s.image.dimensions}
-                      alt={s.image.alt}
-                      subject={article.destination}
-                    />
-                    {s.image.caption && (
-                      <figcaption className="mt-2 text-center text-sm text-cream/45">
-                        {s.image.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                )}
+                {s.blocks && <ContentBlocks blocks={s.blocks} subject={article.destination} />}
+                {s.image && <ArticleFigure image={s.image} subject={article.destination} />}
               </section>
             </Reveal>
           ))}
@@ -105,9 +120,14 @@ export default function ArticleLayout({ article }: { article: Article }) {
           <Reveal>
             <section className="mt-14 rounded-2xl border border-wine/40 bg-wine/10 p-6 sm:p-8">
               <p className="eyebrow">Looking back</p>
+              {article.reflectionHeading && (
+                <h2 className="h-display mt-2 text-2xl font-semibold sm:text-3xl">
+                  {article.reflectionHeading}
+                </h2>
+              )}
               {article.reflection.map((p) => (
                 <p key={p.slice(0, 40)} className="mt-3 leading-relaxed text-cream/80">
-                  {p}
+                  <InlineText text={p} />
                 </p>
               ))}
             </section>
@@ -115,7 +135,7 @@ export default function ArticleLayout({ article }: { article: Article }) {
 
           {article.faqs.length > 0 && (
             <Reveal>
-              <section className="mt-14">
+              <section id="faq" className="mt-14 scroll-mt-24">
                 <h2 className="h-display text-2xl font-semibold">Frequently Asked Questions</h2>
                 <div className="mt-6">
                   <FaqAccordion faqs={article.faqs} />

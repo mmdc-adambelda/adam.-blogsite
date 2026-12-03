@@ -15,9 +15,25 @@ export interface ArticleImage {
   dimensions: string;
 }
 
+/**
+ * Rich content blocks for sections that need more than plain paragraphs.
+ * Text fields support light inline formatting: **bold** and [link text](/path).
+ */
+export type ContentBlock =
+  | { type: "p"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "list"; items: string[]; ordered?: boolean }
+  | { type: "table"; caption: string; columns: string[]; rows: string[][] }
+  | { type: "facts"; items: { label: string; value: string }[] }
+  | { type: "image"; image: ArticleImage }
+  | { type: "note"; title?: string; text: string };
+
 export interface ArticleSection {
   heading: string;
+  /** Plain paragraphs rendered first. */
   paragraphs: string[];
+  /** Optional rich blocks rendered after `paragraphs`, before `image`. */
+  blocks?: ContentBlock[];
   image?: ArticleImage;
 }
 
@@ -48,6 +64,10 @@ export interface Article {
   featured: boolean;
   intro: string[];
   sections: ArticleSection[];
+  /** Show a linked table of contents after the intro (good for long guides). */
+  showToc?: boolean;
+  /** Optional H2 for the reflection box; defaults to an eyebrow-only "Looking back". */
+  reflectionHeading?: string;
   reflection: string[];
   faqs: Faq[];
   related: string[]; // slugs
